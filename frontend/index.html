@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabañas Anda Collo - Pehuen Co</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="sin_sesion">
+
+    <header class="barra_superior_rol">
+        <div class="contenedor_selector_rol">
+            <span id="texto_usuario">Hola</span>
+            <button id="cerrar_sesion" class="boton_rol">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <header class="encabezado_marca">
+        <div class="icono_logo">🏠🌲</div>
+        <h1 class="titulo_marca">Cabañas Anda Collo</h1>
+        <div class="icono_marca">☀️🌊</div>
+    </header>
+
+    <nav id="navegacion_inicio" class="barra_navegacion barra_inicio">
+        <ul class="lista_menu">
+            <li><button id="menu_inicio_portada" class="boton_menu">Inicio</button></li>
+            <li><button id="menu_inicio_cabanas" class="boton_menu">Cabañas</button></li>
+            <li><button id="menu_inicio_pasos" class="boton_menu">Cómo reservar</button></li>
+            <li><button id="menu_ingresar" class="boton_menu">Ingresar</button></li>
+            <li><button id="menu_crear_cuenta" class="boton_menu">Crear cuenta</button></li>
+        </ul>
+    </nav>
+
+    <section id="pantalla_inicio" class="pantalla_inicio">
+        <div class="portada">
+            <h2 class="portada_titulo">Tu descanso a pocas cuadras del mar</h2>
+            <p class="portada_texto">Seis cabañas en Pehuen Co para escaparte de a dos o con toda la familia. Mirá qué cabañas hay libres, reservá y seguí tus pagos desde acá.</p>
+            <div class="portada_botones">
+                <button id="inicio_ingresar" class="boton_primario boton_grande">Ingresar</button>
+                <button id="inicio_registro" class="boton_secundario boton_grande">Crear cuenta</button>
+            </div>
+        </div>
+
+        <div class="inicio_contenido">
+            <div class="grilla_destacados">
+                <div class="tarjeta_metrica">
+                    <h4>Para 2 a 6 personas</h4>
+                    <p class="texto_ejemplo">Desde una casa alpina chica para dos hasta una cabaña para seis, con pileta exclusiva en La Delfina.</p>
+                </div>
+                <div class="tarjeta_metrica">
+                    <h4>Cerca del mar</h4>
+                    <p class="texto_ejemplo">La mayoría de las cabañas están a 4 o 5 cuadras de la playa, dentro del mismo predio.</p>
+                </div>
+                <div class="tarjeta_metrica">
+                    <h4>Todo para quedarte</h4>
+                    <p class="texto_ejemplo">Cocina con vajilla completa, TV y aire acondicionado en todas las cabañas.</p>
+                </div>
+            </div>
+
+            <div id="inicio_cabanas" class="encabezado_seccion">
+                <h2 class="titulo_seccion">Nuestras cabañas</h2>
+                <p class="descripcion_seccion">Tocá "Ver" para conocer cada una. Para reservar necesitás ingresar.</p>
+            </div>
+            <div id="inicio_grilla_cabanas" class="grilla_cabanas"></div>
+
+            <div id="inicio_pasos" class="encabezado_seccion">
+                <h2 class="titulo_seccion">Cómo reservar</h2>
+            </div>
+            <ol class="pasos_reserva">
+                <li><strong>Creá tu cuenta.</strong> Con tu nombre, DNI y un usuario.</li>
+                <li><strong>Elegí cabaña y fechas.</strong> El sistema te muestra cuáles están libres.</li>
+                <li><strong>Reservá.</strong> Tu reserva queda pendiente hasta que se pague la seña, y la encargada la confirma al registrar el pago.</li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="pantalla_login">
+        <div class="caja_formulario caja_login">
+            <button id="boton_volver_inicio" type="button" class="boton_enlace boton_volver">← Volver al inicio</button>
+            <h2 class="titulo_seccion" id="login_titulo">Ingresar</h2>
+            <p class="descripcion_seccion" id="login_descripcion">Entrá con tu usuario para reservar o administrar las cabañas.</p>
+
+            <form id="form_login" class="formulario_vertical">
+                <div class="campo_grupo">
+                    <label for="login_usuario">Usuario</label>
+                    <input id="login_usuario" class="campo_entrada" autocomplete="username" required>
+                </div>
+                <div class="campo_grupo">
+                    <label for="login_clave">Contraseña</label>
+                    <input id="login_clave" type="password" class="campo_entrada" autocomplete="current-password" required>
+                </div>
+                <p id="login_error" class="mensaje_error oculto"></p>
+                <button type="submit" class="boton_primario">Ingresar</button>
+                <button id="ir_a_registro" type="button" class="boton_enlace">¿No tenés cuenta? Crear cuenta de cliente</button>
+            </form>
+
+            <form id="form_registro" class="formulario_vertical oculto">
+                <div class="fila_campos">
+                    <div class="campo_grupo">
+                        <label for="reg_nombre">Nombre</label>
+                        <input id="reg_nombre" class="campo_entrada" required>
+                    </div>
+                    <div class="campo_grupo">
+                        <label for="reg_apellido">Apellido</label>
+                        <input id="reg_apellido" class="campo_entrada" required>
+                    </div>
+                </div>
+                <div class="fila_campos">
+                    <div class="campo_grupo">
+                        <label for="reg_dni">DNI (sin puntos)</label>
+                        <input id="reg_dni" class="campo_entrada" inputmode="numeric" required>
+                    </div>
+                    <div class="campo_grupo">
+                        <label for="reg_telefono">Teléfono</label>
+                        <input id="reg_telefono" class="campo_entrada" inputmode="tel">
+                    </div>
+                </div>
+                <div class="campo_grupo">
+                    <label for="reg_email">Email</label>
+                    <input id="reg_email" type="email" class="campo_entrada">
+                </div>
+                <div class="fila_campos">
+                    <div class="campo_grupo">
+                        <label for="reg_usuario">Usuario</label>
+                        <input id="reg_usuario" class="campo_entrada" autocomplete="username" required>
+                    </div>
+                    <div class="campo_grupo">
+                        <label for="reg_clave">Contraseña (mínimo 6)</label>
+                        <input id="reg_clave" type="password" class="campo_entrada" autocomplete="new-password" minlength="6" required>
+                    </div>
+                </div>
+                <p id="registro_error" class="mensaje_error oculto"></p>
+                <button type="submit" class="boton_primario">Crear cuenta</button>
+                <button id="ir_a_login" type="button" class="boton_enlace">Ya tengo cuenta, volver a ingresar</button>
+            </form>
+        </div>
+    </section>
+
+    <nav id="navegacion_cliente" class="barra_navegacion oculto">
+        <ul class="lista_menu">
+            <li><button id="cli_menu_inicio" class="boton_menu activo">Inicio</button></li>
+            <li><button id="cli_menu_cabanas" class="boton_menu">Cabañas</button></li>
+            <li><button id="cli_menu_reservas" class="boton_menu">Mis Reservas</button></li>
+            <li><button id="cli_menu_pagos" class="boton_menu">Mis Pagos</button></li>
+            <li><button id="cli_menu_contacto" class="boton_menu">Contacto</button></li>
+        </ul>
+    </nav>
+
+    <nav id="navegacion_encargado" class="barra_navegacion oculto">
+        <ul class="lista_menu">
+            <li><button id="enc_menu_inicio" class="boton_menu activo">Inicio</button></li>
+            <li><button id="enc_menu_reservas" class="boton_menu">Reservas (Sistema)</button></li>
+            <li><button id="enc_menu_clientes" class="boton_menu">Clientes</button></li>
+            <li><button id="enc_menu_cabanas" class="boton_menu">Cabañas</button></li>
+            <li><button id="enc_menu_pagos" class="boton_menu">Pagos (General)</button></li>
+            <li><button id="enc_menu_reportes" class="boton_menu">Reportes</button></li>
+        </ul>
+    </nav>
+
+    <main class="contenedor_principal">
+
+        <section id="cliente_seccion_inicio" class="seccion_contenido oculto">
+            <div class="encabezado_seccion">
+                <h2 class="titulo_seccion">Nuestras cabañas</h2>
+                <p class="descripcion_seccion">Disfrutá de la tranquilidad y la naturaleza en nuestras cabañas.</p>
+            </div>
+            <div id="cliente_grilla_cabanas" class="grilla_cabanas"></div>
+        </section>
+
+        <section id="cliente_seccion_cabanas" class="seccion_contenido oculto">
+            <div class="encabezado_seccion">
+                <h2 class="titulo_seccion">Catálogo de Cabañas</h2>
+                <p class="descripcion_seccion">Elegí las fechas y mirá qué cabañas están libres.</p>
+            </div>
+            <div class="caja_formulario">
+                <form id="form_disponibilidad" class="barra_filtros">
+                    <div class="campo_grupo">
+                        <label for="disp_ingreso">Ingreso</label>
+                        <input id="disp_ingreso" type="date" class="campo_entrada" required>
+                    </div>
+                    <div class="campo_grupo">
+                        <label for="disp_egreso">Egreso</label>
+                        <input id="disp_egreso" type="date" class="campo_entrada" required>
+                    </div>
+                    <button type="submit" class="boton_primario">Ver disponibilidad</button>
+                </form>
+                <p id="disp_error" class="mensaje_error oculto"></p>
+            </div>
+            <div id="cliente_disponibilidad" class="grilla_cabanas separado"></div>
+        </section>
+
+        <section id="cliente_seccion_mis_reservas" class="seccion_contenido oculto">
+            <div class="encabezado_seccion">
+                <h2 class="titulo_seccion">Mis Reservas</h2>
+                <p class="descripcion_seccion">Tus reservas. Quedan pendientes hasta que se paga la seña.</p>
+            </div>
+            <div class="caja_tabla">
+                <table class="tabla_ejemplo">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Cabaña</th>
+                            <th>Ingreso</th>
+                            <th>Salida</th>
+                            <th>Total</th>
+                            <th>Pagado</th>
+                            <th>Te falta pagar</th>
+                            <th>Estado</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody id="cliente_tabla_reservas"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="cliente_seccion_mis_pagos" class="seccion_contenido oculto">
+            <div class="encabezado_seccion">
+                <h2 class="titulo_seccion">Mis Pagos</h2>
+                <p class="descripcion_seccion">Comprobantes y pagos registrados a tu nombre, y cuánto te falta pagar.</p>
+            </div>
+            <div id="cliente_pagos_resumen" class="grilla_metricas separado_abajo"></div>
+            <div class="caja_tabla">
+                <table class="tabla_ejemplo">
+                    <thead>
+                        <tr>
+                            <th>Nº Comprobante</th>
+                            <th>Concepto</th>
+                            <th>Monto</th>
+                            <th>Fecha</th>
+                            <th>Falta pagar de la reserva</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cliente_tabla_pagos"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="cliente_seccion_contacto" class="seccion_contenido oculto">
+            <div class="encabezado_seccion">
+                <h2 class="titulo_seccion">Contacto</h2>
+                <p class="descripcion_seccion">Formulario de consulta (de muestra: el sistema no guarda los mensajes).</p>
+            </div>
+            <div class="caja_formulario">
+                <div class="campo_grupo">
+                    <label>Nombre:</label>
+                    <input type="text" placeholder="Tu nombre..." class="campo_entrada">
+                </div>
+                <div class="campo_grupo">
+                    <label>Correo:</label>
+                    <input type="email" placeholder="correo@ejemplo.com" class="campo_entrada">
+                </div>
+                <div class="campo_grupo">
+                    <label>Mensaje:</label>
+                    <textarea placeholder="Escribí tu consulta..." class="campo_textarea"></textarea>
+                </div>
+                <button id="boton_contacto" class="boton_primario">Enviar Mensaje</button>
+            </div>
+        </section>
+
+        <section id="encargado_seccion_inicio" class="seccion_contenido oculto">
+            <div class="encabezado_seccion">
+                <h2 class="titulo_seccion">Panel de Control (Encargado)</h2>
+                <p class="descripcion_seccion">Indicadores generales del complejo.</p>
+            </div>
+            <div class="grilla_metricas">
+                <div class="tarjeta_metrica">
+                    <h4>Cabañas Ocupadas esta noche</h4>
+                    <p class="valor_metrica" id="metrica_ocupadas">-</p>
+                </div>
+                <div class="tarjeta_metrica">
+                    <h4>Reservas Totales</h4>
+                    <p class="valor_metrica" id="metrica_reservas">-</p>
+                </div>
+                <div class="tarjeta_metrica">
+                    <h4>Reservas pendientes de seña</h4>
+                    <p class="valor_metrica" id="metrica_pendientes">-</p>
+                </div>
+                <div class="tarjeta_metrica">
+                    <h4>Pagos Registrados</h4>
+                    <p class="valor_metrica" id="metrica_pagos">-</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="encargado_seccion_reservas" class="seccion_contenido oculto">
+            <div class="encabezado_seccion">
+                <h2 class="titulo_seccion">Todas las Reservas del Sistema</h2>
+                <p class="descripcion_seccion">Alta, cambio de fechas, cancelación y cobro de reservas.</p>
+            </div>
+            <div class="caja_formulario separado_abajo">
+                <h3 class="subtitulo_caja">Nueva reserva</h3>
+                <form id="form_nueva_reserva" class="barra_filtros">
+                    <div class="campo_grupo">
+                        <label for="nr_cliente">Cliente</label>
+                        <select id="nr_cliente" class="campo_entrada" required></select>
+                    </div>
+                    <div class="campo_grupo">
+                        <label for="nr_cabana">Cabaña</label>
+                        <select id="nr_cabana" class="campo_entrada" required></select>
+                    </div>
+                    <div class="campo_grupo">
+                        <label for="nr_ingreso">Ingreso</label>
+                        <input id="nr_ingreso" type="date" class="campo_entrada" required>
+                    </div>
+                    <div class="campo_grupo">
+                        <label for="nr_egreso">Egreso</label>
+                        <input id="nr_egreso" type="date" class="campo_entrada" required>
+                    </div>
+                    <button type="submit" class="boton_primario">Reservar</button>
+                </form>
+                <p id="nr_error" class="mensaje_error oculto"></p>
+            </div>
+            <div class="caja_formulario separado_abajo">
+                <h3 class="subtitulo_caja">Filtrar reservas</h3>
+                <form id="form_filtro_reservas" class="barra_filtros">
+                    <div class="campo_grupo">
+                        <label for="fr_estado">Estado</label>
+                        <select id="fr_estado" class="campo_entrada">
+                            <option value="">Todos</option><option>Pendiente</option><option>Confirmada</option><option>Finalizada</option><option>Cancelada</option>
+                        </select>
+                    </div>
+                    <div class="campo_grupo">
+                        <label for="fr_cabana">Cabaña</label>
+                        <select id="fr_cabana" class="campo_entrada"></select>
+                    </div>
+                    <div class="campo_grupo">
+                        <label for="fr_desde">Período desde</label>
+                        <input id="fr_desde" type="date" class="campo_entrada">
+                    </div>
+                    <div class="campo_grupo">
+                        <label for="fr_hasta">Período hasta</label>
+                        <input id="fr_hasta" type="date" class="campo_entrada">
+                    </div>
+                    <button type="submit" class="boton_primario">Filtrar</button>
+                    <button id="filtro_reservas_limpiar" type="button" class="boton_secundario">Limpiar</button>
+                </form>
+                <p id="fr_resumen" class="resumen_filtro"></p>
+            </div>
+            <div class="caja_tabla">
+                <table class="tabla_ejemplo">
+                    <thead>
+                        <tr>
+                            <th>ID Reserva</th>
+                            <th>Cliente</th>
+                            <th>Cabaña</th>
+                            <th>Ingreso</th>
+                            <th>Salida</th>
+                            <th>Total</th>
+                            <th>Pagado</th>
+                            <th>Saldo</th>
+                            <th>Estado General</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="encargado_tabla_reservas"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="encargado_seccion_clientes" class="seccion_contenido oculto">
+            <div class="encabezado_seccion">
+                <h2 class="titulo_seccion">Listado de Clientes</h2>
+                <p class="descripcion_seccion">Pasajeros registrados en la plataforma.</p>
+            </div>
+            <div class="caja_formulario separado_abajo">
+                <h3 class="subtitulo_caja" id="cli_form_titulo">Nuevo cliente</h3>
+                <form id="form_cliente">
+                    <input type="hidden" id="cli_id">
+                    <div class="barra_filtros">
+                        <div class="campo_grupo"><label for="cli_nombre">Nombre</label><input id="cli_nombre" class="campo_entrada" required></div>
+                        <div class="campo_grupo"><label for="cli_apellido">Apellido</label><input id="cli_apellido" class="campo_entrada" required></div>
+                        <div class="campo_grupo"><label for="cli_dni">DNI</label><input id="cli_dni" class="campo_entrada" inputmode="numeric" required></div>
+                        <div class="campo_grupo"><label for="cli_telefono">Teléfono</label><input id="cli_telefono" class="campo_entrada"></div>
+                        <div class="campo_grupo"><label for="cli_email">Email</label><input id="cli_email" type="email" class="campo_entrada"></div>
+                        <div class="campo_grupo"><label for="cli_clave">Contraseña (opcional)</label><input id="cli_clave" type="password" class="campo_entrada" autocomplete="new-password" minlength="6"></div>
+                    </div>
+                    <p class="nota_pantalla">Si dejás la contraseña vacía, el sistema genera una y te la muestra una sola vez para que se la pases al cliente. Su usuario es el DNI, salvo que cargues otro.</p>
+                    <p id="cli_error" class="mensaje_error oculto"></p>
+                    <div class="acciones_form">
+                        <button type="submit" class="boton_primario" id="cli_guardar">Guardar cliente</button>
+                        <button type="button" class="boton_secundario oculto" id="cli_cancelar">Cancelar edición</button>
+                    </div>
+                </form>
+            </div>
+            <div class="caja_tabla">
+                <table class="tabla_ejemplo">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>DNI</th>
+                            <th>Teléfono</th>
+                            <th>Email</th>
+                            <th>Reservas</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="encargado_tabla_clientes"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="encargado_seccion_cabanas" class="seccion_contenido oculto">
+            <div class="encabezado_seccion">
+                <h2 class="titulo_seccion">Administración de Cabañas</h2>
+                <p class="descripcion_seccion">Alta, modificación y baja de cada unidad, con su estado de esta noche.</p>
+            </div>
+            <div class="caja_formulario separado_abajo">
+                <h3 class="subtitulo_caja" id="cab_form_titulo">Nueva cabaña</h3>
+                <form id="form_cabana">
+                    <input type="hidden" id="cab_id">
+                    <div class="barra_filtros">
+                        <div class="campo_grupo"><label for="cab_nombre">Nombre</label><input id="cab_nombre" class="campo_entrada" required></div>
+                        <div class="campo_grupo"><label for="cab_capacidad">Capacidad (personas)</label><input id="cab_capacidad" type="number" min="1" class="campo_entrada" required></div>
+                        <div class="campo_grupo"><label for="cab_precio">Precio por noche ($)</label><input id="cab_precio" type="number" min="0" class="campo_entrada" required></div>
+                    </div>
+                    <div class="campo_grupo">
+                        <label for="cab_descripcion">Descripción y equipamiento</label>
+                        <textarea id="cab_descripcion" class="campo_textarea" maxlength="500"></textarea>
+                    </div>
+                    <p class="nota_pantalla">Si cambiás el precio, vale solo para las reservas nuevas: las que ya están hechas conservan el precio con el que se reservaron.</p>
+                    <p id="cab_error" class="mensaje_error oculto"></p>
+                    <div class="acciones_form">
+                        <button type="submit" class="boton_primario">Guardar cabaña</button>
+                        <button type="button" class="boton_secundario oculto" id="cab_cancelar">Cancelar edición</button>
+                    </div>
+                </form>
+            </div>
+            <div class="caja_tabla">
+                <table class="tabla_ejemplo">
+                    <thead>
+                        <tr>
+                            <th>Cabaña</th>
+                            <th>Capacidad</th>
+                            <th>Precio por noche</th>
+                            <th>Estado Actual</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="encargado_tabla_cabanas"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="encargado_seccion_pagos" class="seccion_contenido oculto">
+            <div class="encabezado_seccion">
+                <h2 class="titulo_seccion">Control General de Pagos</h2>
+                <p class="descripcion_seccion">Registro de ingresos e historial del complejo. Los pagos se cargan desde Reservas.</p>
+            </div>
+            <div class="caja_formulario separado_abajo">
+                <h3 class="subtitulo_caja">Filtrar pagos</h3>
+                <form id="form_filtro_pagos" class="barra_filtros">
+                    <div class="campo_grupo"><label for="fp_desde">Pagados desde</label><input id="fp_desde" type="date" class="campo_entrada"></div>
+                    <div class="campo_grupo"><label for="fp_hasta">Pagados hasta</label><input id="fp_hasta" type="date" class="campo_entrada"></div>
+                    <div class="campo_grupo">
+                        <label for="fp_metodo">Método de pago</label>
+                        <select id="fp_metodo" class="campo_entrada">
+                            <option value="">Todos</option><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="boton_primario">Filtrar</button>
+                    <button id="filtro_pagos_limpiar" type="button" class="boton_secundario">Limpiar</button>
+                </form>
+                <p id="fp_error" class="mensaje_error oculto"></p>
+            </div>
+            <div id="pagos_resumen" class="grilla_metricas separado_abajo"></div>
+            <div class="caja_tabla">
+                <table class="tabla_ejemplo">
+                    <thead>
+                        <tr>
+                            <th>ID Pago</th>
+                            <th>Reserva</th>
+                            <th>Cliente</th>
+                            <th>Monto</th>
+                            <th>Método</th>
+                            <th>Fecha</th>
+                            <th>Comprobante</th>
+                        </tr>
+                    </thead>
+                    <tbody id="encargado_tabla_pagos"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="encargado_seccion_reportes" class="seccion_contenido oculto">
+            <div class="encabezado_seccion">
+                <h2 class="titulo_seccion">Reportes y Estadísticas</h2>
+                <p class="descripcion_seccion">Ocupación e ingresos por cabaña en el período elegido.</p>
+            </div>
+            <div class="caja_formulario separado_abajo">
+                <form id="form_reporte" class="barra_filtros">
+                    <div class="campo_grupo"><label for="rep_desde">Desde</label><input id="rep_desde" type="date" class="campo_entrada" required></div>
+                    <div class="campo_grupo"><label for="rep_hasta">Hasta</label><input id="rep_hasta" type="date" class="campo_entrada" required></div>
+                    <button type="submit" class="boton_primario">Generar reporte</button>
+                </form>
+                <p id="rep_error" class="mensaje_error oculto"></p>
+            </div>
+            <div class="nota_pantalla separado_abajo">
+                <strong>Cómo leer este reporte</strong>
+                <ul>
+                    <li><strong>Ocupación</strong> se calcula por las <em>fechas de estadía</em>: cuenta las noches del período en que la cabaña tuvo una reserva Confirmada o Finalizada.</li>
+                    <li><strong>Ingresos</strong> se calculan por la <em>fecha de pago</em>: suma lo cobrado dentro del período, sin importar en qué fechas es la estadía (una seña de hoy por una estadía del mes que viene cuenta hoy). Incluye lo cobrado en reservas que después se cancelaron.</li>
+                </ul>
+                Por eso los dos números del mismo período no tienen por qué coincidir.
+            </div>
+            <div id="reporte_resultado"></div>
+        </section>
+
+    </main>
+
+    <footer class="pie_pagina">
+        <p>Cabañas Anda Collo · Pehuen Co</p>
+    </footer>
+
+    <div id="modal_ejemplo" class="modal_fondo oculto">
+        <div class="modal_caja">
+            <button id="modal_cerrar_boton" class="modal_cerrar" aria-label="Cerrar">&times;</button>
+            <h3 id="modal_titulo" class="modal_titulo"></h3>
+            <div id="modal_imagen" class="imagen_ejemplo_modal">Foto de la cabaña</div>
+            <p id="modal_datos" class="modal_datos"></p>
+            <p id="modal_descripcion" class="modal_descripcion_texto"></p>
+            <div class="fila_campos">
+                <div class="campo_grupo"><label for="modal_ingreso">Ingreso</label><input id="modal_ingreso" type="date" class="campo_entrada"></div>
+                <div class="campo_grupo"><label for="modal_egreso">Egreso</label><input id="modal_egreso" type="date" class="campo_entrada"></div>
+            </div>
+            <p id="modal_total" class="modal_datos"></p>
+            <p id="modal_error" class="mensaje_error oculto"></p>
+            <div class="modal_acciones">
+                <button id="modal_reservar" class="boton_primario">Reservar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal_form" class="modal_fondo oculto">
+        <div class="modal_caja">
+            <button id="modal_form_cerrar" class="modal_cerrar" aria-label="Cerrar">&times;</button>
+            <h3 id="mf_titulo" class="modal_titulo"></h3>
+            <div id="mf_cuerpo"></div>
+            <p id="mf_error" class="mensaje_error oculto"></p>
+            <div class="modal_acciones">
+                <button class="boton_primario" id="mf_confirmar">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="aviso" class="aviso oculto" role="status"></div>
+
+    <script>
+        const fotos_cabanas = {
+            1: 'img/cabana1.jpg',
+            2: 'img/cabana2.jpg',
+            3: 'img/cabana3.jpg',
+            4: 'img/cabana4.jpg',
+            5: 'img/cabana5.jpg',
+            6: 'img/cabana6.jpg'
+        };
+    </script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
